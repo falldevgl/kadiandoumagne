@@ -9,8 +9,7 @@ import {
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
-import { navigation } from "../data/site";
-import { useSiteContent } from "../data/SiteContentContext";
+import { brandName, navigation } from "../data/site";
 
 const mainNavigation = navigation.filter((item) => item.href !== "/contact");
 const contactNavigation = navigation.find((item) => item.href === "/contact");
@@ -24,9 +23,6 @@ const mobileNavigationIcons: Record<string, LucideIcon> = {
 };
 
 export default function SiteHeader() {
-  const { content } = useSiteContent();
-  const { site } = content;
-
   return (
     <header className="site-header">
       <nav
@@ -49,13 +45,9 @@ export default function SiteHeader() {
       <Link
         className="brand"
         to="/"
-        aria-label={`${site.name}, accueil`}
+        aria-label={`${brandName}, accueil`}
       >
-        <img
-          className="brand-logo"
-          src="/camping-casamance-logo.png"
-          alt=""
-        />
+        <span className="brand-name">{brandName}</span>
       </Link>
 
       <div className="site-header-actions">

@@ -21,12 +21,14 @@ export type PaymentAccount = {
   number: string;
 };
 
+export const brandName = "Kadiandoumagne";
+
 export const businessContactDetails = {
-  address: "Quartier Kandé Alassane, Route de Kolda, Ziguinchor, Sénégal",
-  email: "campingcasamance6@gmail.com",
+  address: "Embarcadère de Boudody, B.P. 363, 52024 Ziguinchor, Sénégal",
+  email: "resa@hotel-kadiandoumagne.com",
+  coordinates: { latitude: 12.5884834, longitude: -16.2748988 },
   phoneNumbers: [
-    { display: "33 991 70 39", href: "tel:+221339917039" },
-    { display: "77 557 31 08", href: "tel:+221775573108" },
+    { display: "+221 33.938.80.00", href: "tel:+221339388000" },
   ],
 };
 
@@ -40,16 +42,16 @@ export function getBusinessPhoneNumbers(configuredPhone: string) {
 }
 
 export const site: SiteSettings = {
-  name: "Camping Casamance",
-  subtitle: "Hôtel & Camping-Car",
-  location: "Ziguinchor · Casamance · Sénégal",
+  name: "Hôtel Kadiandoumagne",
+  subtitle: "Hôtel 3 étoiles",
+  location: "Embarcadère de Boudody · Ziguinchor · Casamance",
   whatsappNumber: "",
   whatsappConfirmed: false,
-  phoneNumber: "",
-  email: "campingcasamance6@gmail.com",
-  address: "Quartier Kandé Alassane, Route de Kolda, Ziguinchor, Sénégal",
+  phoneNumber: "+221 33.938.80.00",
+  email: "resa@hotel-kadiandoumagne.com",
+  address: "Embarcadère de Boudody, B.P. 363, 52024 Ziguinchor, Sénégal",
   paymentAccounts: [],
-  coordinates: null,
+  coordinates: businessContactDetails.coordinates,
   openingHours: [],
   socialLinks: [],
 };

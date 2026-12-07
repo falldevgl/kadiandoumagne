@@ -126,7 +126,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
     y,
     contentWidth,
     "600 20px Arial, sans-serif",
-    "#8b1821",
+    "#174e78",
     28,
   ) + 16;
   y = addText(
@@ -135,7 +135,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
     y,
     contentWidth,
     "bold 36px Arial, sans-serif",
-    "#a31621",
+    "#174e78",
     44,
   ) + 8;
   y = addText(
@@ -156,7 +156,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
     "#555d54",
     26,
   ) + 18;
-  addRule(y, "#a31621", 3);
+  addRule(y, "#174e78", 3);
   y += 28;
 
   const addSectionTitle = (title: string) => {
@@ -166,7 +166,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
       y,
       contentWidth,
       "bold 21px Arial, sans-serif",
-      "#a31621",
+      "#174e78",
       28,
     ) + 8;
   };
@@ -239,7 +239,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
     const font = isGrandTotal
       ? "bold 22px Arial, sans-serif"
       : "18px Arial, sans-serif";
-    const color = isGrandTotal ? "#a31621" : "#555d54";
+    const color = isGrandTotal ? "#174e78" : "#555d54";
     addText(label, padding, y, contentWidth - 210, font, color, 30);
     addText(
       formatPrice(value),
@@ -263,7 +263,7 @@ async function downloadOrderReceiptImage(receipt: OrderReceipt) {
   addRule(y, "#e1dccf");
   y += 22;
 
-  addSectionTitle("Coordonnées de Camping Casamance");
+  addSectionTitle(`Coordonnées de ${receipt.businessName}`);
   y = addText(
     receipt.businessAddress,
     padding,
@@ -466,13 +466,13 @@ export default function RestaurantPage() {
   }, [descriptionContentKey]);
 
   useEffect(() => {
-    document.title = "Restaurant & Bar à Ziguinchor — Camping Casamance";
+    document.title = "Restaurant & Bar — Hôtel Kadiandoumagne à Ziguinchor";
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
     description?.setAttribute(
       "content",
-      "Découvrez le restaurant et le bar du Camping Casamance à Ziguinchor. Consultez la carte et les informations confirmées.",
+      "Découvrez le restaurant panoramique et le bar de l’Hôtel Kadiandoumagne, au bord du fleuve Casamance à Ziguinchor.",
     );
   }, []);
 
@@ -688,7 +688,7 @@ export default function RestaurantPage() {
           <div
             className={`restaurant-experience-gallery restaurant-experience-gallery-count-${restaurantExperiencePhotos.length}`}
             role="group"
-            aria-label="Photos du Camping Casamance"
+            aria-label="Photos du restaurant et du bar de l’hôtel"
           >
             {restaurantExperiencePhotos.map((photo) => (
               <figure
@@ -726,7 +726,7 @@ export default function RestaurantPage() {
           <h2 className="restaurant-menu-section-title">AU MENU</h2>
           <p>
             Explorez notre sélection de plats et de boissons. Choisissez vos
-            envies et passez commande directement auprès de Camping Casamance.
+            envies et contactez directement l’établissement pour les commandes.
           </p>
         </div>
 
@@ -1155,7 +1155,7 @@ export default function RestaurantPage() {
                         </p>
                       </section>
                       <footer>
-                        <h4>Coordonnées de Camping Casamance</h4>
+                        <h4>Coordonnées de {orderReceipt.businessName}</h4>
                         <p>{orderReceipt.businessAddress}</p>
                         {orderReceipt.businessPhones.length > 0 && (
                           <p>Téléphone : {orderReceipt.businessPhones.join(" · ")}</p>

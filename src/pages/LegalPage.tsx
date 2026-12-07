@@ -47,16 +47,13 @@ const policyLinks = [
   },
 ] as const;
 
-const publisherPhone = "+221 78 381 93 49";
-
 export default function LegalPage({ document }: { document: LegalDocument }) {
   useClientPageReveal(".legal-page");
   const { content } = useSiteContent();
   const { title, description } = legalDocuments[document];
   const email = content.site.email.trim() || businessContactDetails.email;
-  const address = content.site.address.trim() || businessContactDetails.address;
-  const siteName = content.site.name || "Camping Casamance";
-  const siteSubtitle = content.site.subtitle || "Hôtel & Camping-Car";
+  const siteName = content.site.name || "Hôtel Kadiandoumagne";
+  const siteSubtitle = content.site.subtitle || "Hôtel 3 étoiles";
 
   useEffect(() => {
     window.document.title = `${title} — ${siteName}`;
@@ -80,29 +77,24 @@ export default function LegalPage({ document }: { document: LegalDocument }) {
         {document === "mentions" && (
           <>
             <section data-client-reveal="card">
-              <h2>Éditeur et publication</h2>
+              <h2>Statut de cette maquette</h2>
               <p>
-                <strong>
-                  {siteName} — {siteSubtitle}
-                </strong>
-                <br />
-                {address}
-                <br />
-                Publication : Lamine Fall
-                <br />
-                Téléphone :{" "}
-                <a href="tel:+221783819349">{publisherPhone}</a>
-                <br />
-                E-mail : <a href={`mailto:${email}`}>{email}</a>
+                Cette maquette indépendante présente une proposition de site
+                pour {siteName} ({siteSubtitle}). L’établissement ne l’a ni
+                commandée, ni validée, ni approuvée. Les informations de contact
+                publiques affichées sur cette démonstration sont données à
+                titre indicatif et doivent être confirmées directement auprès
+                de l’hôtel avant tout usage.
               </p>
             </section>
             <section data-client-reveal="card">
-              <h2>Services utilisés</h2>
+              <h2>Fonctionnalités de démonstration</h2>
               <p>
-                Supabase gère les données envoyées par les formulaires et les
-                fichiers associés. Une carte Google Maps peut être affichée
-                sur la page Contact lorsque les coordonnées de l’établissement
-                sont configurées.
+                Les formulaires, les réservations et les commandes ne sont pas
+                connectés et ne transmettent pas les informations saisies.
+                Certaines images sont des illustrations génériques, pas des
+                photographies de l’établissement. La carte intégrée est fournie
+                par Google Maps.
               </p>
             </section>
           </>
@@ -123,20 +115,16 @@ export default function LegalPage({ document }: { document: LegalDocument }) {
                 formulaire actuellement.
               </p>
               <p>
-                <strong>Commande au restaurant :</strong> nom, téléphone,
-                articles, montant, précisions éventuelles et, en cas de
-                livraison, adresse. Une image du reçu de paiement est
-                obligatoire.
+                <strong>Commande au restaurant :</strong> aucune commande n’est
+                transmise par cette maquette.
               </p>
             </section>
             <section data-client-reveal="card">
               <h2>Utilisation et accès</h2>
               <p>
-                Ces informations servent à traiter les messages, demandes de
-                réservation et commandes. Elles sont enregistrées avec
-                Supabase et accessibles aux administrateurs autorisés de
-                Camping Casamance. Les reçus de commande sont conservés dans un
-                espace de stockage privé accessible aux administrateurs.
+                Les champs de formulaire ne sont pas envoyés ni enregistrés par
+                cette démonstration. Ne saisissez pas d’informations
+                personnelles ou de paiement.
               </p>
               <p>
                 Le site ne recueille pas de numéro de carte bancaire. Le
@@ -146,10 +134,8 @@ export default function LegalPage({ document }: { document: LegalDocument }) {
             <section data-client-reveal="card">
               <h2>Durée de conservation</h2>
               <p>
-                Aucune durée automatique de suppression n’est configurée dans
-                le site. Pour demander l’accès à vos données, leur correction
-                ou leur suppression, contactez{" "}
-                <a href={`mailto:${email}`}>{email}</a>.
+                Aucun traitement de données personnelles n’est mis en place
+                dans cette maquette.
               </p>
             </section>
           </>

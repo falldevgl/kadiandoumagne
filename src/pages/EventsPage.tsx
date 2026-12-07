@@ -159,13 +159,13 @@ export default function EventsPage() {
   const imageTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    document.title = "Événements — Camping Casamance à Ziguinchor";
+    document.title = "Découvertes — Hôtel Kadiandoumagne à Ziguinchor";
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
     description?.setAttribute(
       "content",
-      "Découvrez les événements à venir et les événements passés du Camping Casamance à Ziguinchor.",
+      "Découvrez les excursions et les activités proposées autour de Ziguinchor et en Casamance.",
     );
   }, []);
 
@@ -216,7 +216,7 @@ export default function EventsPage() {
         description={
           <>
             Retrouvez les <strong>activités à venir</strong> et les{" "}
-            <strong>moments à partager</strong> au Camping Casamance.
+            <strong>moments à partager</strong> en Casamance.
           </>
         }
         visual={
@@ -227,7 +227,7 @@ export default function EventsPage() {
           >
             <div className="events-hero-ticket">
               <div className="events-hero-ticket-heading">
-                <span>AGENDA · CAMPING CASA</span>
+                <span>CASAMANCE · À DÉCOUVRIR</span>
                 <span className="events-hero-calendar-icon">
                   <CalendarDays size={20} strokeWidth={1.5} />
                 </span>
@@ -249,7 +249,7 @@ export default function EventsPage() {
               </p>
               <div className="events-hero-ticket-footer">
                 <span>
-                  {nextEvent?.location?.trim() || "Camping Casamance · Ziguinchor"}
+                  {nextEvent?.location?.trim() || "Hôtel Kadiandoumagne · Ziguinchor"}
                 </span>
                 <strong>{nextEvent ? "À VENIR" : "BIENTÔT"}</strong>
               </div>

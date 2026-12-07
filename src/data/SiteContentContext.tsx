@@ -27,6 +27,7 @@ import {
   type SiteSettings,
 } from "./site";
 import { getErrorMessage } from "../lib/errorMessage";
+import { sanitizeLegacyBrandContent } from "../lib/brandText";
 import { supabase } from "../lib/supabase";
 
 export type SiteContent = {
@@ -66,74 +67,38 @@ const defaultContent: SiteContent = {
   events,
   amenityOptions: [
     "climatisation",
-    "ventilateur",
-    "salle de bain privée",
-    "salle de bain commune",
-    "toilettes privées",
-    "toilettes communes",
-    "douche",
-    "baignoire",
-    "eau chaude",
-    "Wi-Fi",
-    "télévision",
-    "armoire",
-    "penderie",
-    "bureau",
-    "table",
-    "chaise",
-    "miroir",
-    "prises électriques",
-    "lampes de chevet",
-    "draps",
-    "couvertures",
-    "oreillers",
-    "serviettes de toilette",
-    "moustiquaire",
-    "rideaux",
-    "fenêtre",
-    "balcon",
-    "terrasse",
-    "vue sur le jardin",
-    "vue sur la mer",
-    "réfrigérateur",
-    "mini-bar",
-    "bouilloire électrique",
-    "cafetière",
     "téléphone",
+    "télévision par satellite",
+    "minibar",
     "coffre-fort",
-    "sèche-cheveux",
-    "articles de toilette",
-    "savon",
-    "papier toilette",
-    "service de ménage",
-    "petit-déjeuner inclus",
-    "espace de rangement",
-    "table de chevet",
-    "fauteuil",
-    "canapé",
+    "salle de bain avec douche",
+    "terrasse",
+    "Wi-Fi",
+    "vue sur le jardin",
+    "vue sur le fleuve Casamance",
   ],
   homeContent: {
-    heroTitle: "Votre escale au cœur de la Casamance",
+    heroTitle: "Un séjour au bord du fleuve Casamance",
     heroDescription:
-      "Un camping accueillant à Ziguinchor, au cœur de la nature.",
-    welcomeTitle: "Bienvenue au Camping Casamance",
+      "Découvrez une adresse au cœur de Ziguinchor, entre jardin tropical et rives de la Casamance.",
+    welcomeTitle: "Bienvenue à l’Hôtel Kadiandoumagne",
     welcomeDescription:
-      "À Ziguinchor, le Camping Casamance vous accueille dans une atmosphère conviviale, entre détente et nature.",
+      "Au bord du fleuve Casamance, l’hôtel associe jardin tropical, piscine et accueil au cœur de Ziguinchor.",
     stayTitle: "Le plaisir de faire une pause",
     stayDescription:
-      "Des hébergements climatisés avec vue sur le jardin pour prendre le temps à Ziguinchor.",
-    stayFeatureTitle: "Une escale pensée pour vous",
+      "Choisissez parmi plusieurs catégories de chambres, avec des tarifs qui varient selon l’occupation.",
+    stayFeatureTitle: "47 chambres dans un jardin tropical",
     stayFeatureDescription:
-      "Découvrez les hébergements proposés et les informations utiles pour préparer votre visite.",
+      "Des chambres réparties entre les catégories Mandika, Casamance et Royaume.",
     restaurantTitle: "Restaurant & bar",
     restaurantDescription:
-      "Une cuisine à partager, un bar et un cadre verdoyant pour prolonger la soirée.",
-    eventsTitle: "Les rendez-vous du camping",
+      "Un restaurant panoramique et un bar installés au bord du fleuve Casamance.",
+    eventsTitle: "Explorer la Casamance",
     eventsDescription:
-      "Rencontres, activités et temps forts annoncés par Camping Casamance.",
-    galleryTitle: "Camping Casamance en images",
+      "Découvrez les paysages et les activités de la région autour de Ziguinchor.",
+    galleryTitle: "L’hôtel et la Casamance en images",
     galleryDescription:
-      "Le camping, ses hébergements et ses paysages en quelques images.",
+      "Un aperçu de l’hôtel, de son jardin et de son environnement naturel.",
   },
 };
 
@@ -191,7 +156,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       if (queryError) {
         setError(`Impossible de charger le contenu du site : ${queryError.message}`);
       } else if (data?.content && typeof data.content === "object") {
-        const savedContent = data.content as Partial<SiteContent>;
+        const savedContent = sanitizeLegacyBrandContent(
+          data.content,
+        ) as Partial<SiteContent>;
         const savedGallerySelection =
           typeof savedContent.clientGalleryPhotoIds === "object" &&
           savedContent.clientGalleryPhotoIds !== null &&
@@ -221,6 +188,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         setContent({
           ...defaultContent,
           ...savedContent,
+          homeContent: {
+            ...defaultContent.homeContent,
+            ...savedContent.homeContent,
+          },
           homeGalleryPhotoIds: Array.isArray(savedContent.homeGalleryPhotoIds)
             ? savedContent.homeGalleryPhotoIds.filter(
                 (id): id is string => typeof id === "string",
@@ -230,10 +201,15 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           site: {
             ...defaultContent.site,
             ...savedContent.site,
-            email:
-              savedContent.site?.email === "lokalprod@hotmail.fr"
-                ? defaultContent.site.email
-                : savedContent.site?.email ?? defaultContent.site.email,
+            name: defaultContent.site.name,
+            subtitle: defaultContent.site.subtitle,
+            location: defaultContent.site.location,
+            phoneNumber: defaultContent.site.phoneNumber,
+            email: defaultContent.site.email,
+            address: defaultContent.site.address,
+            coordinates: defaultContent.site.coordinates,
+            whatsappNumber: defaultContent.site.whatsappNumber,
+            whatsappConfirmed: defaultContent.site.whatsappConfirmed,
             paymentAccounts,
           },
         });
@@ -246,7 +222,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       if (roomError) {
         setError(`Impossible de charger les chambres : ${roomError.message}`);
       } else {
-        const rooms: Accommodation[] = (roomRows ?? []).map((row) => {
+        const sanitizedRoomRows = sanitizeLegacyBrandContent(roomRows ?? []);
+        const rooms: Accommodation[] = sanitizedRoomRows.map((row) => {
           const images = Array.isArray(row.images)
             ? row.images.filter((image: unknown): image is string => typeof image === "string")
             : [];
@@ -334,7 +311,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       values: Partial<SiteContent>,
     ) => {
       if (!supabase) throw new Error("Supabase n’est pas configuré.");
-      const nextContent = { ...content, ...values };
+      const nextContent = sanitizeLegacyBrandContent({
+        ...content,
+        ...values,
+      });
       const { error: saveError } = await supabase.from("website_content").upsert({
         id: 1,
         content: nextContent,

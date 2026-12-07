@@ -47,6 +47,7 @@ import {
 import type { EventItem } from "../data/events";
 import type { MenuCategory, MenuItem } from "../data/restaurant";
 import { useSiteContent } from "../data/SiteContentContext";
+import { sanitizeLegacyBrandContent } from "../lib/brandText";
 import { getErrorMessage } from "../lib/errorMessage";
 import type { PaymentAccount, PaymentOperator } from "../data/site";
 import { hasActiveReservationOverlap } from "../lib/reservationOverlap";
@@ -2594,8 +2595,8 @@ export default function AdminPage() {
         url: supabase.storage
           .from("accommodation-photos")
           .getPublicUrl(imagePath).data.publicUrl,
-        alt: imageName || "Photo de Camping Casamance",
-        caption: imageName || "Photo de Camping Casamance",
+        alt: imageName || "Photo de l’établissement",
+        caption: imageName || "Photo de l’établissement",
         category: "L’établissement",
         order: lastOrder,
         date: new Date().toISOString(),
@@ -2697,8 +2698,8 @@ export default function AdminPage() {
     const photo: GalleryPhoto = {
       id: photoId,
       url: "",
-      alt: imageName || "Photo de Camping Casamance",
-      caption: imageName || "Photo de Camping Casamance",
+      alt: imageName || "Photo de l’établissement",
+      caption: imageName || "Photo de l’établissement",
       category: previousPhoto?.category ?? "L’établissement",
       order: lastOrder,
       date: new Date().toISOString(),
@@ -2942,7 +2943,7 @@ export default function AdminPage() {
       const amenities = selectedRoomAmenities;
 
       phase = "enregistrement de la chambre dans la table accommodations";
-      const { error: saveError } = await supabase.from("accommodations").upsert({
+      const roomValues = sanitizeLegacyBrandContent({
         id: roomId,
         name,
         description: String(data.get("description") ?? "").trim(),
@@ -2957,6 +2958,9 @@ export default function AdminPage() {
         provisional: false,
         updated_at: new Date().toISOString(),
       });
+      const { error: saveError } = await supabase
+        .from("accommodations")
+        .upsert(roomValues);
       if (saveError) throw saveError;
       roomSaved = true;
 
@@ -3013,7 +3017,8 @@ export default function AdminPage() {
     if (error) {
       throw error;
     }
-    const rooms = (data ?? []).map((row) => {
+    const sanitizedData = sanitizeLegacyBrandContent(data ?? []);
+    const rooms = sanitizedData.map((row) => {
       const images = Array.isArray(row.images)
         ? row.images.filter((image: unknown): image is string => typeof image === "string")
         : [];
@@ -4273,7 +4278,7 @@ export default function AdminPage() {
     >
       <aside className="admin-sidebar">
         <Link className="admin-brand" to="/">
-          <span className="eyebrow">Camping Casamance</span>
+          <span className="eyebrow">{content.site.name}</span>
           <strong>Administration</strong>
         </Link>
         <nav className="admin-sidebar-nav" aria-label="Administration">

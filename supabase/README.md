@@ -21,7 +21,7 @@
    ```
 
    La fonction utilise `SUPABASE_SERVICE_ROLE_KEY` uniquement côté serveur pour créer et modifier les comptes, ou les suspendre et les réactiver. Ne placez jamais la clé `service_role` dans les variables `VITE_*` ni dans le code du navigateur.
-6. Configurez `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` (local) et dans les variables de l’hébergeur (déploiement).
+6. Après avoir obtenu l’accord de l’établissement et créé un projet Supabase qui lui est dédié, configurez `VITE_SUPABASE_ENABLED=true`, `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` dans `.env.local` (local) et dans les variables de l’hébergeur (déploiement). L’intégration est désactivée par défaut pour éviter de réutiliser les données d’un autre établissement.
 7. Lancez `npm run dev`, ouvrez `/admin`, puis connectez-vous avec le premier compte suprême. Depuis **Gestion des administrateurs**, les administrateurs suprêmes peuvent créer des employés et d’autres administrateurs suprêmes, modifier leur adresse e-mail, leur rôle et, si nécessaire, leur mot de passe, ou suspendre/réactiver leur compte. Les comptes créés sont activés immédiatement : transmettez les identifiants à leur titulaire de façon sécurisée. Les employés peuvent consulter les pages d’administration, mais seuls les administrateurs suprêmes actifs peuvent gérer les comptes. Un compte suspendu ne peut plus se connecter ni accéder aux données protégées. Le dernier administrateur suprême actif et le compte utilisé ne peuvent pas être suspendus.
 
 Après toute modification de `setup.sql` ou de la fonction `manage-admin-user`, exécutez de nouveau le SQL à jour dans Supabase et redéployez la fonction avant d’utiliser les changements dans le site.

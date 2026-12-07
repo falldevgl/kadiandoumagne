@@ -6,7 +6,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
   Music2,
   Phone,
   Twitter,
@@ -14,12 +13,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { navigation } from "../data/site";
+import {
+  brandName,
+  businessContactDetails,
+  navigation,
+} from "../data/site";
 import { useSiteContent } from "../data/SiteContentContext";
-
-const defaultSocialLinks = [
-  { label: "Instagram", url: "https://www.instagram.com/camping_casamance.official/" },
-];
 
 function getSocialIcon(label: string, url: string): LucideIcon {
   const platform = `${label} ${url}`.toLowerCase();
@@ -35,31 +34,25 @@ function getSocialIcon(label: string, url: string): LucideIcon {
 export default function SiteFooter() {
   const { content } = useSiteContent();
   const { site } = content;
-  const email = site.email.trim() || "campingcasamance6@gmail.com";
-  const address = site.address.trim() || "Quartier Kandé Alassane, Route de Kolda, Ziguinchor, Sénégal";
-  const socialLinks = (
-    site.socialLinks.length ? site.socialLinks : defaultSocialLinks
-  ).filter((item) => item.url.trim());
+  const socialLinks = site.socialLinks.filter((item) => item.url.trim());
   const openingHours = site.openingHours.filter(
     (item) => item.service.trim() && item.hours.trim(),
   );
-  const mapUrl = site.coordinates
-    ? `https://www.google.com/maps?q=${site.coordinates.latitude},${site.coordinates.longitude}`
-    : "https://maps.app.goo.gl/dmh1CR2zPtemMwzX9";
+  const mapUrl = `https://www.google.com/maps?q=${businessContactDetails.coordinates.latitude},${businessContactDetails.coordinates.longitude}`;
 
   return (
     <footer className={`site-footer${openingHours.length ? " has-hours" : ""}`}>
       <div className="footer-main">
         <div className="footer-brand-block">
-          <Link className="brand footer-brand" to="/">
-            <img
-              className="brand-logo"
-              src="/camping-casamance-logo.png"
-              alt=""
-            />
+          <Link
+            className="brand footer-brand"
+            to="/"
+            aria-label={`${brandName}, accueil`}
+          >
+            <span className="brand-name">{brandName}</span>
           </Link>
           <p className="footer-intro">
-            {site.name}, {site.subtitle} · {site.location}.
+            {brandName} · Ziguinchor · Sénégal
           </p>
         </div>
 
@@ -74,36 +67,26 @@ export default function SiteFooter() {
           <h2>Nous contacter</h2>
           <p>
             <MapPin size={15} aria-hidden="true" />
-            <span>{address}</span>
+            <span>{businessContactDetails.address}</span>
           </p>
           {mapUrl && (
             <a href={mapUrl} target="_blank" rel="noreferrer">
               Voir sur la carte <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           )}
-          {site.phoneNumber && (
-            <a href={`tel:${site.phoneNumber.replace(/[^\d+]/g, "")}`}>
-              <Phone size={15} aria-hidden="true" />
-              {site.phoneNumber}
-            </a>
-          )}
-          {email && (
-            <a href={`mailto:${email}`}>
-              <Mail size={15} aria-hidden="true" />
-              {email}
-            </a>
-          )}
-          {site.whatsappConfirmed && site.whatsappNumber && (
+          {businessContactDetails.phoneNumbers.map(({ display, href }) => (
             <a
-              href={`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}`}
-              target="_blank"
-              rel="noreferrer"
+              href={href}
+              key={href}
             >
-              <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp
-              <ArrowUpRight size={14} aria-hidden="true" />
+              <Phone size={15} aria-hidden="true" />
+              {display}
             </a>
-          )}
+          ))}
+          <a href={`mailto:${businessContactDetails.email}`}>
+            <Mail size={15} aria-hidden="true" />
+            {businessContactDetails.email}
+          </a>
           <Link className="footer-contact-link" to="/contact">
             Envoyer un message <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
@@ -144,7 +127,6 @@ export default function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {site.name}. Tous droits réservés.</span>
         <nav className="footer-legal-links" aria-label="Informations légales">
           <Link to="/mentions-legales">Mentions légales</Link>
           <Link to="/politique-confidentialite">Confidentialité</Link>

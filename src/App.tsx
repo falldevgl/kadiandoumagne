@@ -21,6 +21,7 @@ import {
   getGalleryPhotoAlt,
   type GalleryPhoto,
 } from "./data/gallery";
+import { businessContactDetails } from "./data/site";
 import { useSiteContent } from "./data/SiteContentContext";
 import EventsPage from "./pages/EventsPage";
 import AccommodationPage from "./pages/AccommodationPage";
@@ -202,25 +203,25 @@ function HomePage() {
     const photo = clientGalleryPhotos[slot];
     return photo ? [{ src: photo.url, alt: getGalleryPhotoAlt(photo) }] : [];
   });
-  const address = site.address.trim() || "Quartier Kandé Alassane, Route de Kolda, Ziguinchor, Sénégal";
-  const email = site.email.trim() || "campingcasamance6@gmail.com";
+  const address = site.address.trim() || businessContactDetails.address;
+  const email = site.email.trim() || businessContactDetails.email;
   const mapUrl = site.coordinates
     ? `https://www.google.com/maps?q=${site.coordinates.latitude},${site.coordinates.longitude}`
-    : "https://maps.app.goo.gl/dmh1CR2zPtemMwzX9";
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.location}`)}`;
   const openingHours = site.openingHours.filter(
     (item) => item.service.trim() && item.hours.trim(),
   );
 
   useEffect(() => {
-    document.title = "Camping Casamance — Hôtel & Camping-Car à Ziguinchor";
+    document.title = `${site.name} — Hôtel à Ziguinchor`;
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
     description?.setAttribute(
       "content",
-      "Découvrez Camping Casamance à Ziguinchor : hébergement, restaurant, bar, piscine et détente au cœur de la Casamance.",
+      `Découvrez ${site.name} à Ziguinchor : chambres, piscine, restaurant et jardin au bord du fleuve Casamance.`,
     );
-  }, []);
+  }, [site.name]);
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -294,9 +295,9 @@ function HomePage() {
           <div className="hero-content">
             <span
               className="home-hero-overline"
-              aria-label="Le Camping Casamance"
+              aria-label={site.name}
             >
-              {Array.from("Le Camping Casamance", (character, index) => (
+              {Array.from(site.name, (character, index) => (
                 <span
                   className="home-hero-overline-character"
                   aria-hidden="true"
@@ -341,7 +342,7 @@ function HomePage() {
             </div>
           )}
           <div className="welcome-copy" data-home-reveal="words" data-home-reveal-delay="1">
-            <span className="eyebrow">Camping Casamance · Ziguinchor</span>
+            <span className="eyebrow">{site.name} · Ziguinchor</span>
             <h2>{homeContent.welcomeTitle}</h2>
             <p>{homeContent.welcomeDescription}</p>
           </div>
@@ -354,7 +355,7 @@ function HomePage() {
         >
           <HomeSectionWave edge="top" />
           <div className="home-experiences-heading" data-home-reveal="words">
-            <span className="eyebrow">Vivre Camping Casamance</span>
+            <span className="eyebrow">Vivre {site.name}</span>
             <h2 id="experiences-title">
               La maison, la table et le territoire
             </h2>
@@ -612,10 +613,9 @@ function HomePage() {
             <span className="eyebrow">Notre histoire &amp; nos valeurs</span>
             <h2 id="home-story-title">Une maison d’accueil et de partage</h2>
             <p>
-              Le Camping Casamance accueille les voyageurs à Ziguinchor dans
-              un cadre tourné vers la nature, l’hospitalité et le partage.
-              L’établissement propose aussi le restaurant, le bar et des
-              activités pour découvrir la Casamance.
+              {site.name} accueille ses visiteurs au bord du fleuve Casamance,
+              dans un cadre de jardin tropical. L’hôtel propose également un
+              restaurant panoramique, un bar et une piscine.
             </p>
           </div>
         </section>
@@ -627,7 +627,7 @@ function HomePage() {
         >
           <div className="visit-heading" data-home-reveal="words">
             <span className="eyebrow">Informations pratiques</span>
-            <h2>Venir au Camping Casamance</h2>
+            <h2>Venir à {site.name}</h2>
           </div>
           <div className="visit-cards">
             <article className="visit-card visit-location-card" data-home-reveal="review">

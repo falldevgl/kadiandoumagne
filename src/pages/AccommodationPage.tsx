@@ -86,20 +86,6 @@ export default function AccommodationPage() {
   const publishedAccommodations = accommodations.filter(
     (room) => room.published && !room.provisional,
   );
-  const roomsWithCapacity = publishedAccommodations.filter(
-    (room) => room.capacity != null && Number.isFinite(room.capacity),
-  );
-  const totalCapacity = roomsWithCapacity.reduce(
-    (total, room) => total + (room.capacity ?? 0),
-    0,
-  );
-  const uniqueAmenityCount = new Set(
-    publishedAccommodations.flatMap((room) =>
-      room.amenities
-        .map((amenity) => amenity.trim().toLocaleLowerCase("fr"))
-        .filter(Boolean),
-    ),
-  ).size;
   const visibleAmenityCount = 3;
   const formatMetric = (value: number) => new Intl.NumberFormat("fr-FR").format(value);
   const [bookingRoom, setBookingRoom] = useState<Accommodation | null>(null);
@@ -229,7 +215,9 @@ export default function AccommodationPage() {
           <h2>Découvrez nos chambres</h2>
           <p>
             Arrivée dès 14 h, départ avant 12 h. Notre équipe vérifie les
-            disponibilités pour vos dates et confirme chaque demande.
+            disponibilités pour vos dates et confirme chaque demande. Les
+            tarifs affichés sont ceux publiés au 1er janvier 2026 et doivent
+            être confirmés auprès de l’hôtel.
           </p>
         </div>
         {publishedAccommodations.length ? (
@@ -374,7 +362,7 @@ export default function AccommodationPage() {
           className="accommodation-proof-heading"
           data-accommodation-reveal="heading"
         >
-          <span className="eyebrow">Camping Casamance en quelques chiffres</span>
+          <span className="eyebrow">{site.name} en quelques chiffres</span>
           <h2>Des repères concrets pour préparer votre séjour</h2>
           <p>
             Hébergement, restaurant, piscine et cadre naturel à Ziguinchor.
@@ -385,34 +373,29 @@ export default function AccommodationPage() {
             className="accommodation-proof-stat"
             data-accommodation-reveal="stat"
           >
-            <strong>1 000+</strong>
-            <span>clients hébergés</span>
+            <strong>47</strong>
+            <span>chambres annoncées par l’hôtel</span>
           </article>
           <article
             className="accommodation-proof-stat"
             data-accommodation-reveal="stat"
           >
             <strong>{formatMetric(publishedAccommodations.length)}</strong>
-            <span>chambres présentées</span>
+            <span>catégories présentées</span>
           </article>
           <article
             className="accommodation-proof-stat"
             data-accommodation-reveal="stat"
           >
-            <strong>
-              {roomsWithCapacity.length === publishedAccommodations.length &&
-              publishedAccommodations.length > 0
-                ? formatMetric(totalCapacity)
-                : "—"}
-            </strong>
-            <span>places d’accueil renseignées</span>
+            <strong>14 h</strong>
+            <span>heure d’arrivée · départ avant 12 h</span>
           </article>
           <article
             className="accommodation-proof-stat"
             data-accommodation-reveal="stat"
           >
-            <strong>{formatMetric(uniqueAmenityCount)}</strong>
-            <span>équipements renseignés</span>
+            <strong>4 km</strong>
+            <span>environ de l’aéroport</span>
           </article>
         </div>
         <Link

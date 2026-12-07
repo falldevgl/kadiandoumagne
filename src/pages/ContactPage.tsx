@@ -88,15 +88,15 @@ export default function ContactPage() {
   }, [messageSent]);
 
   useEffect(() => {
-    document.title = "Contact — Camping Casamance à Ziguinchor";
+    document.title = `Contact — ${site.name} à Ziguinchor`;
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
     description?.setAttribute(
       "content",
-      "Contactez Camping Casamance à Ziguinchor pour une question sur l’hébergement, le restaurant ou votre séjour.",
+      `Contactez ${site.name} à Ziguinchor au sujet des chambres, du restaurant ou de votre séjour.`,
     );
-  }, []);
+  }, [site.name]);
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmissionError("");
@@ -228,7 +228,7 @@ export default function ContactPage() {
               <div>
                 <h3>Message envoyé avec succès</h3>
                 <p>
-                  Votre message a bien été reçu par Camping Casamance. Notre équipe
+                  Votre message a bien été reçu par {site.name}. Notre équipe
                   vous répondra dès que possible.
                 </p>
               </div>
@@ -348,7 +348,7 @@ export default function ContactPage() {
           <iframe
             className="contact-map-embed"
             data-client-reveal="card"
-            title="Carte Google Maps de Camping Casamance"
+            title={`Carte Google Maps de ${site.name}`}
             src={`https://www.google.com/maps?q=${site.coordinates.latitude},${site.coordinates.longitude}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
