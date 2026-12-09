@@ -47,7 +47,12 @@ export default function SiteHeader() {
         to="/"
         aria-label={`${brandName}, accueil`}
       >
-        <span className="brand-name">{brandName}</span>
+        <img
+          className="brand-logo"
+          src="/kadiandoumagne-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
       </Link>
 
       <div className="site-header-actions">

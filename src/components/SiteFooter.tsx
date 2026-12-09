@@ -49,7 +49,12 @@ export default function SiteFooter() {
             to="/"
             aria-label={`${brandName}, accueil`}
           >
-            <span className="brand-name">{brandName}</span>
+            <img
+              className="brand-logo"
+              src="/kadiandoumagne-logo.png"
+              alt=""
+              aria-hidden="true"
+            />
           </Link>
           <p className="footer-intro">
             {brandName} · Ziguinchor · Sénégal

@@ -154,14 +154,14 @@ function App() {
 function HomeSectionWave({ edge }: { edge: "top" | "bottom" }) {
   const wave =
     edge === "top"
-      ? "M0 48 C120 48 240 20 360 20 C480 20 600 48 720 48 C840 48 960 76 1080 76 C1200 76 1320 48 1440 48 L1440 120 L0 120 Z"
-      : "M0 -24 L1440 -24 L1440 48 C1320 48 1200 76 1080 76 C960 76 840 48 720 48 C600 48 480 20 360 20 C240 20 120 48 0 48 Z";
+      ? "M0 60 C120 60 240 14 360 14 C480 14 600 60 720 60 C840 60 960 106 1080 106 C1200 106 1320 60 1440 60 L1440 120 L0 120 Z"
+      : "M0 0 L1440 0 L1440 60 C1320 60 1200 106 1080 106 C960 106 840 60 720 60 C600 60 480 14 360 14 C240 14 120 60 0 60 Z";
 
   return (
     <div className={`home-section-wave home-section-wave--${edge}`} aria-hidden="true">
       <svg
         className="home-section-wave-svg"
-        viewBox="0 0 2880 96"
+        viewBox="0 0 2880 120"
         preserveAspectRatio="none"
         focusable="false"
       >
