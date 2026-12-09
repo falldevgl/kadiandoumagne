@@ -3,14 +3,11 @@ import {
   Clock3,
   Facebook,
   Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Music2,
   Phone,
-  Twitter,
   Youtube,
-  type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -20,21 +17,9 @@ import {
 } from "../data/site";
 import { useSiteContent } from "../data/SiteContentContext";
 
-function getSocialIcon(label: string, url: string): LucideIcon {
-  const platform = `${label} ${url}`.toLowerCase();
-  if (platform.includes("facebook")) return Facebook;
-  if (platform.includes("instagram")) return Instagram;
-  if (platform.includes("youtube")) return Youtube;
-  if (platform.includes("linkedin")) return Linkedin;
-  if (platform.includes("twitter") || platform.includes("x.com")) return Twitter;
-  if (platform.includes("tiktok")) return Music2;
-  return ArrowUpRight;
-}
-
 export default function SiteFooter() {
   const { content } = useSiteContent();
   const { site } = content;
-  const socialLinks = site.socialLinks.filter((item) => item.url.trim());
   const openingHours = site.openingHours.filter(
     (item) => item.service.trim() && item.hours.trim(),
   );
@@ -95,27 +80,23 @@ export default function SiteFooter() {
           <Link className="footer-contact-link" to="/contact">
             Envoyer un message <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
-          {socialLinks.length > 0 && (
-            <div className="footer-socials">
-              <h3>Suivez-nous</h3>
-              {socialLinks.map((item) => {
-                const SocialIcon = getSocialIcon(item.label, item.url);
-                return (
-                  <a
-                    className="footer-social-link"
-                    key={`${item.label}-${item.url}`}
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={item.label}
-                  >
-                    <SocialIcon size={16} aria-hidden="true" />
-                    {item.label}
-                  </a>
-                );
-              })}
+          <div className="footer-socials">
+            <h3>Réseaux sociaux</h3>
+            <div className="footer-social-icons">
+              <span role="img" aria-label="TikTok">
+                <Music2 size={20} aria-hidden="true" />
+              </span>
+              <span role="img" aria-label="Instagram">
+                <Instagram size={20} aria-hidden="true" />
+              </span>
+              <span role="img" aria-label="Facebook">
+                <Facebook size={20} aria-hidden="true" />
+              </span>
+              <span role="img" aria-label="YouTube">
+                <Youtube size={20} aria-hidden="true" />
+              </span>
             </div>
-          )}
+          </div>
         </div>
 
         {openingHours.length > 0 && (
